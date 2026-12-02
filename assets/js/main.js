@@ -119,6 +119,49 @@
     updateParallax();
   }
 
+  /* Section épinglée des solutions (accueil) : chaque tranche de 100vh
+     de défilement active la solution suivante. Fonctionne à la roulette
+     (desktop) comme au défilement tactile (mobile), c'est du scroll natif. */
+  var track = document.getElementById("solutions-track");
+  if (track && !reduceMotion) {
+    var panels = Array.prototype.slice.call(track.querySelectorAll(".solution-panel"));
+    var dots = Array.prototype.slice.call(track.querySelectorAll(".solution-dot"));
+    var counter = track.querySelector(".solution-counter");
+    var currentStep = -1;
+    var tickingSol = false;
+
+    function updateSolutions() {
+      tickingSol = false;
+      var rect = track.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      if (total <= 0) return;
+      var scrolled = Math.min(Math.max(-rect.top, 0), total);
+      var index = Math.min(panels.length - 1, Math.floor((scrolled / total) * panels.length));
+      if (index === currentStep) return;
+      currentStep = index;
+      panels.forEach(function (panel, i) {
+        panel.classList.toggle("active", i === index);
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("active", i === index);
+      });
+      if (counter) {
+        counter.textContent = (index + 1) + " / " + panels.length;
+      }
+    }
+
+    function onScrollSolutions() {
+      if (!tickingSol) {
+        tickingSol = true;
+        window.requestAnimationFrame(updateSolutions);
+      }
+    }
+
+    window.addEventListener("scroll", onScrollSolutions, { passive: true });
+    window.addEventListener("resize", onScrollSolutions, { passive: true });
+    updateSolutions();
+  }
+
   /* Formulaire de contact (démonstration côté client) */
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");

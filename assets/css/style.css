@@ -699,6 +699,116 @@ img {
   }
 }
 
+/* ---------- Section épinglée des solutions (accueil) ---------- */
+
+.solutions {
+  padding-top: 5.5rem;
+}
+
+.solutions-track {
+  position: relative;
+  height: 500vh;
+}
+
+.solutions-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 90px 0 40px;
+  overflow: hidden;
+}
+
+.solution-stage {
+  position: relative;
+  width: min(720px, 92%);
+  height: clamp(440px, 62vh, 540px);
+}
+
+.solution-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.7rem;
+  opacity: 0;
+  transform: translateX(56px) scale(0.96);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.solution-panel.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.truck {
+  width: min(420px, 82%);
+  height: auto;
+}
+
+.solution-panel h3 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.solution-panel p {
+  color: var(--text-muted);
+  max-width: 480px;
+  font-size: 0.98rem;
+}
+
+.sol-badge {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--sol-accent, var(--accent));
+  color: var(--sol-accent, var(--accent));
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.solution-dots {
+  display: flex;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.solution-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.solution-dot.active {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+
+.solution-counter {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .solution-stage {
+    height: 540px;
+  }
+
+  .truck {
+    width: min(320px, 88%);
+  }
+}
+
 /* ---------- Préférence de réduction de mouvement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -726,5 +836,32 @@ img {
   .hero::before,
   .cta-band::before {
     transform: none !important;
+  }
+
+  .solutions-track {
+    height: auto;
+  }
+
+  .solutions-sticky {
+    position: static;
+    height: auto;
+    padding: 2rem 0;
+  }
+
+  .solution-stage {
+    height: auto;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .solution-panel {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  .solution-dots,
+  .solution-counter {
+    display: none;
   }
 }

@@ -45,6 +45,107 @@
       <a class="scroll-hint" href="#intro" aria-label="Faire défiler vers le bas">&#8595;</a>
     </section>
 
+    <section class="solutions" id="solutions">
+      <div class="container">
+        <h2 class="section-title reveal reveal-up">Nos solutions de transport</h2>
+        <p class="section-intro reveal reveal-up" data-delay="100">Faites défiler : chaque solution se dévoile à mesure.</p>
+      </div>
+      <div class="solutions-track" id="solutions-track">
+        <div class="solutions-sticky">
+          <div class="solution-stage">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <defs>
+                <g id="truck-body">
+                  <rect x="14" y="30" width="228" height="104" rx="12" fill="#16202f" stroke="var(--sol-accent, #38bdf8)" stroke-width="3"/>
+                  <path d="M248 66 h44 l26 34 v34 h-70 z" fill="#16202f" stroke="var(--sol-accent, #38bdf8)" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M256 74 h28 l18 24 h-46 z" fill="#0b0f17"/>
+                  <circle cx="66" cy="146" r="17" fill="#0b0f17" stroke="#3b4a63" stroke-width="4"/>
+                  <circle cx="176" cy="146" r="17" fill="#0b0f17" stroke="#3b4a63" stroke-width="4"/>
+                  <circle cx="288" cy="146" r="17" fill="#0b0f17" stroke="#3b4a63" stroke-width="4"/>
+                  <circle cx="66" cy="146" r="5" fill="#3b4a63"/>
+                  <circle cx="176" cy="146" r="5" fill="#3b4a63"/>
+                  <circle cx="288" cy="146" r="5" fill="#3b4a63"/>
+                </g>
+              </defs>
+            </svg>
+
+            <div class="solution-panel active" data-step="0" style="--sol-accent:#7dd3fc">
+              <svg class="truck" viewBox="0 0 360 190" role="img" aria-label="Camion frigorifique froid positif">
+                <use href="#truck-body"></use>
+                <g stroke="var(--sol-accent)" stroke-width="5" stroke-linecap="round">
+                  <line x1="128" y1="52" x2="128" y2="112"/>
+                  <line x1="102" y1="67" x2="154" y2="97"/>
+                  <line x1="154" y1="67" x2="102" y2="97"/>
+                </g>
+              </svg>
+              <h3>Solution froid positif</h3>
+              <span class="sol-badge">+2 &deg;C &agrave; +8 &deg;C</span>
+              <p>Produits frais, laitiers, fruits et l&eacute;gumes maintenus &agrave; temp&eacute;rature contr&ocirc;l&eacute;e, avec enregistrement continu.</p>
+            </div>
+
+            <div class="solution-panel" data-step="1" style="--sol-accent:#38bdf8">
+              <svg class="truck" viewBox="0 0 360 190" role="img" aria-label="Camion frigorifique froid n&eacute;gatif">
+                <use href="#truck-body"></use>
+                <g stroke="var(--sol-accent)" stroke-width="5" stroke-linecap="round">
+                  <line x1="128" y1="46" x2="128" y2="118"/>
+                  <line x1="98" y1="64" x2="158" y2="100"/>
+                  <line x1="158" y1="64" x2="98" y2="100"/>
+                </g>
+              </svg>
+              <h3>Solution froid n&eacute;gatif</h3>
+              <span class="sol-badge">&minus;18 &deg;C &agrave; &minus;25 &deg;C</span>
+              <p>Surgel&eacute;s et glaces : caisse &agrave; temp&eacute;rature n&eacute;gative garantie jusqu'&agrave; la livraison.</p>
+            </div>
+
+            <div class="solution-panel" data-step="2" style="--sol-accent:#a5b4fc">
+              <svg class="truck" viewBox="0 0 360 190" role="img" aria-label="Camion frigorifique bi-zone">
+                <use href="#truck-body"></use>
+                <rect x="30" y="46" width="96" height="72" rx="8" fill="var(--sol-accent)" opacity="0.35"/>
+                <rect x="130" y="46" width="96" height="72" rx="8" fill="var(--sol-accent)" opacity="0.12"/>
+                <line x1="128" y1="40" x2="128" y2="124" stroke="var(--sol-accent)" stroke-width="4"/>
+              </svg>
+              <h3>Solution froid bi-zone</h3>
+              <span class="sol-badge">+4 &deg;C et &minus;20 &deg;C</span>
+              <p>Deux compartiments ind&eacute;pendants dans le m&ecirc;me v&eacute;hicule pour m&eacute;langer frais et surgel&eacute;s.</p>
+            </div>
+
+            <div class="solution-panel" data-step="3" style="--sol-accent:#f87171">
+              <svg class="truck" viewBox="0 0 360 190" role="img" aria-label="Camion de transport m&eacute;dical">
+                <use href="#truck-body"></use>
+                <g fill="var(--sol-accent)">
+                  <rect x="118" y="54" width="20" height="56" rx="4"/>
+                  <rect x="100" y="72" width="56" height="20" rx="4"/>
+                </g>
+              </svg>
+              <h3>Transport m&eacute;dical</h3>
+              <span class="sol-badge">24 h/24, 7 j/7</span>
+              <p>Sang, organes, tissus et pr&eacute;l&egrave;vements achemin&eacute;s en conditionnements s&eacute;curis&eacute;s et trac&eacute;s.</p>
+            </div>
+
+            <div class="solution-panel" data-step="4" style="--sol-accent:#fbbf24">
+              <svg class="truck" viewBox="0 0 360 190" role="img" aria-label="Camion ADR produits dangereux">
+                <use href="#truck-body"></use>
+                <path d="M128 50 L160 108 H96 Z" fill="none" stroke="var(--sol-accent)" stroke-width="6" stroke-linejoin="round"/>
+                <line x1="128" y1="72" x2="128" y2="90" stroke="var(--sol-accent)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="128" cy="100" r="4" fill="var(--sol-accent)"/>
+              </svg>
+              <h3>Produits dangereux</h3>
+              <span class="sol-badge">ADR classes 2 &agrave; 9</span>
+              <p>Marchandises dangereuses transport&eacute;es par des conducteurs certifi&eacute;s ADR, v&eacute;hicules &eacute;quip&eacute;s.</p>
+            </div>
+          </div>
+          <ol class="solution-dots" aria-hidden="true">
+            <li class="solution-dot active"></li>
+            <li class="solution-dot"></li>
+            <li class="solution-dot"></li>
+            <li class="solution-dot"></li>
+            <li class="solution-dot"></li>
+          </ol>
+          <p class="solution-counter">1 / 5</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="intro">
       <div class="container">
         <h2 class="section-title reveal reveal-up">Quatre expertises, une même exigence</h2>
