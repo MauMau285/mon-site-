@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez Meridian Trans : devis de transport, urgence 24/7 pour le médical et l'ADR, formulaire et coordonnées.">
+  <title>Contact — Meridian Trans</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigation principale">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">MT</span>
+        <span class="brand-name">Meridian&nbsp;Trans</span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="flotte.html">Flotte</a></li>
+        <li><a href="engagements.html">Engagements</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="reveal reveal-up">Contactez-nous</h1>
+        <p class="reveal reveal-up" data-delay="150">Devis sous 2&nbsp;h ouvrées. Urgences médicales et ADR : 24&nbsp;h/24, 7&nbsp;j/7.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <form class="contact-form reveal reveal-left" id="contact-form" novalidate>
+          <div class="form-row">
+            <label for="nom">Nom complet
+              <input type="text" id="nom" name="nom" required autocomplete="name">
+            </label>
+            <label for="societe">Société
+              <input type="text" id="societe" name="societe" autocomplete="organization">
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="email">E-mail
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </label>
+            <label for="tel">Téléphone
+              <input type="tel" id="tel" name="tel" autocomplete="tel">
+            </label>
+          </div>
+          <label for="service">Type de transport
+            <select id="service" name="service">
+              <option value="materiel">Matériel &amp; marchandises</option>
+              <option value="froid">Chaîne du froid (positif / négatif)</option>
+              <option value="medical">Transport médical (sang, organes…)</option>
+              <option value="adr">Marchandises dangereuses (ADR)</option>
+              <option value="autre">Autre</option>
+            </select>
+          </label>
+          <label for="message">Votre besoin
+            <textarea id="message" name="message" rows="5" required placeholder="Origine, destination, volume, température, délais…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-info reveal reveal-right" data-delay="150">
+          <div class="info-block">
+            <h3>Urgence 24/7</h3>
+            <p><a href="tel:+33184000000">+33 1 84 00 00 00</a><br>
+            <a href="mailto:urgence@meridian-trans.fr">urgence@meridian-trans.fr</a></p>
+          </div>
+          <div class="info-block">
+            <h3>Siège</h3>
+            <p>12 avenue de la Logistique<br>
+            95000 Cergy-Pontoise, France</p>
+          </div>
+          <div class="info-block">
+            <h3>Horaires</h3>
+            <p>Lundi – vendredi : 8&nbsp;h – 19&nbsp;h<br>
+            Samedi : 8&nbsp;h – 13&nbsp;h<br>
+            Astreinte permanente pour le médical et l'ADR.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-name">Meridian&nbsp;Trans</p>
+        <p>Transport de matériel, chaîne du froid, médical et marchandises dangereuses.</p>
+      </div>
+      <nav aria-label="Liens rapides">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="flotte.html">Flotte</a></li>
+          <li><a href="engagements.html">Engagements</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Urgence 24/7</h3>
+        <p><a href="tel:+33184000000">+33 1 84 00 00 00</a><br>
+        <a href="mailto:urgence@meridian-trans.fr">urgence@meridian-trans.fr</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year">2026</span> Meridian Trans. Tous droits réservés.</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
