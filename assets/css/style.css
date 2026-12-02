@@ -181,8 +181,8 @@ img {
 }
 
 .hero-content {
-  width: min(820px, 90%);
-  padding: 7rem 0 5rem;
+  width: min(1060px, 94%);
+  padding: 6.5rem 0 2.5rem;
 }
 
 .hero-kicker {
@@ -194,7 +194,7 @@ img {
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-size: clamp(1.8rem, 4.6vw, 3.1rem);
   line-height: 1.15;
   margin-bottom: 1.2rem;
 }
@@ -203,7 +203,7 @@ img {
   color: var(--text-muted);
   font-size: clamp(1rem, 2.2vw, 1.2rem);
   max-width: 640px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.6rem;
 }
 
 .hero-actions {
@@ -699,113 +699,91 @@ img {
   }
 }
 
-/* ---------- Section épinglée des solutions (accueil) ---------- */
+/* ---------- Rangée de camions (accueil) ---------- */
 
-.solutions {
-  padding-top: 5.5rem;
+.truck-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.4rem, 1.5vw, 1.2rem);
+  list-style: none;
+  margin-top: 2.4rem;
+  width: min(1000px, 96%);
 }
 
-.solutions-track {
-  position: relative;
-  height: 500vh;
-}
-
-.solutions-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+.truck-item {
+  flex: 1 1 130px;
+  max-width: 176px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.1rem;
-  padding: 90px 0 40px;
-  overflow: hidden;
+  gap: 0.35rem;
+  padding: 0.9rem 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.45s ease, box-shadow 0.45s ease;
 }
 
-.solution-stage {
-  position: relative;
-  width: min(720px, 92%);
-  height: clamp(440px, 62vh, 540px);
+.truck-item .truck {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.8;
+  transition: filter 0.45s ease, transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.solution-panel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.truck-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.truck-detail {
+  font-size: 0.75rem;
+  font-weight: 600;
   text-align: center;
-  gap: 0.7rem;
+  color: var(--sol-accent, var(--accent));
   opacity: 0;
-  transform: translateX(56px) scale(0.96);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
-  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.solution-panel.active {
+.truck-item:hover,
+.truck-item:focus-visible,
+.truck-item.active {
+  transform: translateY(-14px);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+.truck-item:hover .truck,
+.truck-item:focus-visible .truck,
+.truck-item.active .truck {
+  filter: grayscale(0) drop-shadow(0 0 16px var(--sol-accent, var(--accent)));
+  opacity: 1;
+  transform: translateX(12px) scale(1.09);
+}
+
+.truck-item:hover .truck-name,
+.truck-item:focus-visible .truck-name,
+.truck-item.active .truck-name {
+  color: var(--sol-accent, var(--accent));
+}
+
+.truck-item:hover .truck-detail,
+.truck-item:focus-visible .truck-detail,
+.truck-item.active .truck-detail {
   opacity: 1;
   transform: none;
-  pointer-events: auto;
-}
-
-.truck {
-  width: min(420px, 82%);
-  height: auto;
-}
-
-.solution-panel h3 {
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
-}
-
-.solution-panel p {
-  color: var(--text-muted);
-  max-width: 480px;
-  font-size: 0.98rem;
-}
-
-.sol-badge {
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--sol-accent, var(--accent));
-  color: var(--sol-accent, var(--accent));
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-.solution-dots {
-  display: flex;
-  gap: 0.6rem;
-  list-style: none;
-}
-
-.solution-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.solution-dot.active {
-  background: var(--accent);
-  transform: scale(1.35);
-}
-
-.solution-counter {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
 }
 
 @media (max-width: 640px) {
-  .solution-stage {
-    height: 540px;
-  }
-
-  .truck {
-    width: min(320px, 88%);
+  .truck-item {
+    flex-basis: 28%;
+    max-width: 140px;
   }
 }
 
@@ -838,30 +816,5 @@ img {
     transform: none !important;
   }
 
-  .solutions-track {
-    height: auto;
-  }
 
-  .solutions-sticky {
-    position: static;
-    height: auto;
-    padding: 2rem 0;
-  }
-
-  .solution-stage {
-    height: auto;
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .solution-panel {
-    position: static;
-    opacity: 1;
-    transform: none;
-  }
-
-  .solution-dots,
-  .solution-counter {
-    display: none;
-  }
 }
